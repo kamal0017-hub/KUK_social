@@ -1,0 +1,367 @@
+<!doctype html>
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>KUK Social | Academic Nexus</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f8f9fa;
+        color: #191c1d;
+        min-height: max(884px, 100dvh);
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+      }
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+        vertical-align: middle;
+        display: inline-block;
+      }
+      .hide-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .hide-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      .view-section {
+        display: none;
+      }
+      .view-section.active {
+        display: block;
+      }
+    </style>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary-container": "#799dd6",
+              "inverse-primary": "#a7c8ff",
+              "on-secondary-container": "#6c5000",
+              "tertiary-fixed": "#d4e3ff",
+              "on-primary-fixed": "#001b3c",
+              surface: "#f8f9fa",
+              "surface-container-low": "#f3f4f5",
+              "surface-container": "#edeeef",
+              "outline-variant": "#c3c6d1",
+              error: "#ba1a1a",
+              secondary: "#785900",
+              "on-error-container": "#93000a",
+              background: "#f8f9fa",
+              "surface-tint": "#3a5f94",
+              "surface-container-highest": "#e1e3e4",
+              primary: "#001e40",
+              "on-tertiary": "#ffffff",
+              "surface-container-lowest": "#ffffff",
+              "error-container": "#ffdad6",
+              "surface-variant": "#e1e3e4",
+              tertiary: "#001f3e",
+              "inverse-on-surface": "#f0f1f2",
+              "surface-dim": "#d9dadb",
+              outline: "#737780",
+              "surface-container-high": "#e7e8e9",
+              "secondary-fixed-dim": "#fabd00",
+              "on-tertiary-fixed": "#001c39",
+              "tertiary-fixed-dim": "#a4c9ff",
+              "on-surface": "#191c1d",
+              "on-tertiary-container": "#5a9ef1",
+              "on-primary-fixed-variant": "#1f477b",
+              "primary-fixed-dim": "#a7c8ff",
+              "on-secondary-fixed": "#261a00",
+              "primary-container": "#003366",
+              "on-background": "#191c1d",
+              "on-primary": "#ffffff",
+              "primary-fixed": "#d5e3ff",
+              "secondary-container": "#fdc003",
+              "secondary-fixed": "#ffdf9e",
+              "on-error": "#ffffff",
+              "on-secondary-fixed-variant": "#5b4300",
+              "surface-bright": "#f8f9fa",
+              "on-surface-variant": "#43474f",
+              "on-tertiary-fixed-variant": "#004883",
+              "tertiary-container": "#003462",
+              "inverse-surface": "#2e3132",
+              "on-secondary": "#ffffff",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            spacing: {
+              lg: "40px",
+              sm: "12px",
+              "margin-desktop": "48px",
+              "margin-mobile": "16px",
+              xl: "64px",
+              md: "24px",
+              gutter: "24px",
+              base: "8px",
+              xs: "4px",
+            }
+          }
+        }
+      };
+    </script>
+  </head>
+  <body class="bg-surface text-on-surface min-h-screen pb-24">
+
+    <header class="bg-surface/80 backdrop-blur-[10px] text-primary top-0 sticky z-50 border-b border-white/40 shadow-[0_4px_30px_rgba(0,0,0,0.1)] flex justify-between items-center w-full px-6 md:px-12 py-3">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('home')">
+        <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary">
+          <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">account_balance</span>
+        </div>
+        <h1 class="text-xl font-bold text-primary">KUK Social</h1>
+      </div>
+      <button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-primary-container/10 transition-colors">
+        <span class="material-symbols-outlined">notifications</span>
+      </button>
+    </header>
+
+    <main class="max-w-[1440px] mx-auto px-4 md:px-12 py-6">
+      
+      <div id="view-home" class="view-section active">
+        <section class="mt-4">
+          <div class="relative group">
+            <div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+              <span class="material-symbols-outlined text-outline">search</span>
+            </div>
+            <input class="w-full h-14 pl-12 pr-4 rounded-xl border-none bg-surface-container-low focus:ring-2 focus:ring-primary focus:bg-white transition-all text-sm shadow-sm" placeholder="Search departments, PYQs, events..." type="text" />
+          </div>
+        </section>
+
+        <section class="mt-10 overflow-hidden">
+          <div class="mb-4 flex justify-between items-end">
+            <h2 class="text-2xl font-bold text-primary">Latest Announcements</h2>
+            <button class="text-xs font-semibold text-secondary uppercase tracking-wider">View All</button>
+          </div>
+          <div class="flex gap-4 overflow-x-auto hide-scrollbar pb-4">
+            <div class="min-w-[320px] md:min-w-[400px] h-48 rounded-xl relative overflow-hidden group shadow-lg flex-shrink-0 cursor-pointer">
+              <div class="absolute inset-0 bg-gradient-to-t from-primary/90 to-transparent z-10"></div>
+              <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=600&q=80" alt="Exams" />
+              <div class="absolute bottom-0 left-0 p-6 z-20">
+                <span class="inline-block px-2 py-1 rounded bg-secondary-container text-on-secondary-container text-[10px] font-bold uppercase mb-2">Exams</span>
+                <h3 class="text-white font-semibold text-lg leading-tight">Odd Semester Examination Schedules Released</h3>
+              </div>
+            </div>
+            <div class="min-w-[320px] md:min-w-[400px] h-48 rounded-xl relative overflow-hidden group shadow-lg flex-shrink-0 cursor-pointer">
+              <div class="absolute inset-0 bg-gradient-to-t from-primary/90 to-transparent z-10"></div>
+              <img class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=600&q=80" alt="Library" />
+              <div class="absolute bottom-0 left-0 p-6 z-20">
+                <span class="inline-block px-2 py-1 rounded bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-bold uppercase mb-2">Academic</span>
+                <h3 class="text-white font-semibold text-lg leading-tight">New Digital Library Resources Now Available</h3>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-12">
+          <h2 class="text-2xl font-bold text-primary mb-6">Quick Access</h2>
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <div onclick="navigateTo('depts')" class="glass-card p-6 rounded-xl flex flex-col items-center justify-center text-center cursor-pointer transition-all hover:-translate-y-1 hover:shadow-xl group">
+              <div class="w-12 h-12 rounded-full bg-primary/5 flex items-center justify-center mb-4 group-hover:bg-secondary-container/20 transition-colors">
+                <span class="material-symbols-outlined text-primary text-3xl">school</span>
+              </div>
+              <span class="text-xs font-medium text-on-surface">Departments</span>
+            </div>
+            <div onclick="navigateTo('pyqs')" class="glass-card p-6 rounded-xl flex flex-col items-center justify-center text-center cursor-pointer transition-all hover:-translate-y-1 hover:shadow-xl group">
+              <div class="w-12 h-12 rounded-full bg-primary/5 flex items-center justify-center mb-4 group-hover:bg-secondary-container/20 transition-colors">
+                <span class="material-symbols-outlined text-primary text-3xl">description</span>
+              </div>
+              <span class="text-xs font-medium text-on-surface">PYQs Hub</span>
+            </div>
+            <div onclick="navigateTo('utility')" class="glass-card p-6 rounded-xl flex flex-col items-center justify-center text-center cursor-pointer transition-all hover:-translate-y-1 hover:shadow-xl group">
+              <div class="w-12 h-12 rounded-full bg-primary/5 flex items-center justify-center mb-4 group-hover:bg-secondary-container/20 transition-colors">
+                <span class="material-symbols-outlined text-primary text-3xl">store</span>
+              </div>
+              <span class="text-xs font-medium text-on-surface">Student Utility</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div id="view-depts" class="view-section">
+        <section class="mb-6 flex flex-col md:flex-row gap-4">
+          <div class="relative flex-grow group">
+            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+            <input id="dept-search" class="w-full pl-12 pr-4 py-3 bg-[#F1F3F5] focus:bg-white border-none rounded-xl text-sm focus:ring-2 focus:ring-primary transition-all duration-200 shadow-sm" placeholder="Search departments..." type="text" />
+          </div>
+        </section>
+
+        <div class="space-y-4" id="depts-container">
+          <div class="glass-card p-6 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-sm">
+            <div class="flex gap-4 items-start">
+              <div class="w-14 h-14 rounded-lg bg-primary-container/20 flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-3xl">computer</span>
+              </div>
+              <div>
+                <h2 class="text-xl font-bold text-primary mb-1">Computer Science Department</h2>
+                <p class="text-sm text-on-surface-variant">Dr. R.K. Vats | Block A</p>
+              </div>
+            </div>
+            <button class="px-5 py-2 border border-primary text-primary rounded-lg text-xs font-semibold hover:bg-primary/5">View Details</button>
+          </div>
+          <div class="glass-card p-6 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-sm">
+            <div class="flex gap-4 items-start">
+              <div class="w-14 h-14 rounded-lg bg-secondary-container/20 flex items-center justify-center text-secondary">
+                <span class="material-symbols-outlined text-3xl">biotech</span>
+              </div>
+              <div>
+                <h2 class="text-xl font-bold text-primary mb-1">Department of Biotechnology</h2>
+                <p class="text-sm text-on-surface-variant">Dr. Anita Sharma | Life Sciences Block</p>
+              </div>
+            </div>
+            <button class="px-5 py-2 border border-primary text-primary rounded-lg text-xs font-semibold hover:bg-primary/5">View Details</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="view-pyqs" class="view-section">
+        <div class="glass-card rounded-xl overflow-hidden shadow-sm mb-6 p-4">
+          <h2 class="text-xl font-bold text-primary mb-4">Past Question Papers Archives</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-container text-on-surface-variant text-xs font-semibold">
+                  <th class="p-3">Subject Name</th>
+                  <th class="p-3">Year</th>
+                  <th class="p-3">Session</th>
+                  <th class="p-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-200 text-sm">
+                <tr>
+                  <td class="p-3 font-medium">Advanced Algorithms</td>
+                  <td class="p-3">2022</td>
+                  <td class="p-3">May/June</td>
+                  <td class="p-3 text-right text-primary space-x-2">
+                    <button class="hover:underline">Preview</button>
+                    <button class="hover:underline font-bold">Download</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-medium">Computer Networks</td>
+                  <td class="p-3">2021</td>
+                  <td class="p-3">Nov/Dec</td>
+                  <td class="p-3 text-right text-primary space-x-2">
+                    <button class="hover:underline">Preview</button>
+                    <button class="hover:underline font-bold">Download</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="view-utility" class="view-section">
+        <div class="flex gap-2 overflow-x-auto hide-scrollbar mb-6 py-2">
+          <button class="px-6 py-2 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold shadow-sm">All Shops</button>
+          <button class="px-6 py-2 rounded-full bg-white border text-xs text-on-surface-variant">Canteens</button>
+          <button class="px-6 py-2 rounded-full bg-white border text-xs text-on-surface-variant">Photostat</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="glass-card rounded-xl p-6 flex flex-col justify-between shadow-sm">
+            <div>
+              <h3 class="text-lg font-bold text-primary mb-2">University Main Canteen</h3>
+              <p class="text-sm text-on-surface-variant mb-1">📍 Near Central Library</p>
+              <p class="text-sm text-on-surface-variant">🕒 9 AM - 8 PM</p>
+            </div>
+            <button class="mt-4 w-full bg-primary text-white py-2.5 rounded-xl text-xs font-semibold">View Menu</button>
+          </div>
+          <div class="glass-card rounded-xl p-6 flex flex-col justify-between shadow-sm">
+            <div>
+              <h3 class="text-lg font-bold text-primary mb-2">Arts Block Photostat</h3>
+              <p class="text-sm text-on-surface-variant mb-1">📍 Ground Floor, Room 12</p>
+              <p class="text-sm text-on-surface-variant">🕒 8 AM - 6 PM</p>
+            </div>
+            <button class="mt-4 w-full bg-primary text-white py-2.5 rounded-xl text-xs font-semibold">Order Copies</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <nav class="bg-surface/90 backdrop-blur-[10px] fixed bottom-0 w-full z-50 border-t border-white/40 shadow-[0_-4px_30px_rgba(0,0,0,0.1)] flex justify-around items-center h-16 px-2">
+      <button onclick="navigateTo('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center text-primary px-4 py-1">
+        <span class="material-symbols-outlined">home</span>
+        <span class="text-[11px] font-medium">Home</span>
+      </button>
+      <button onclick="navigateTo('depts')" id="nav-depts" class="nav-btn flex flex-col items-center justify-center text-gray-500 px-4 py-1">
+        <span class="material-symbols-outlined">domain</span>
+        <span class="text-[11px] font-medium">Depts</span>
+      </button>
+      <button onclick="navigateTo('pyqs')" id="nav-pyqs" class="nav-btn flex flex-col items-center justify-center text-gray-500 px-4 py-1">
+        <span class="material-symbols-outlined">folder_open</span>
+        <span class="text-[11px] font-medium">PYQs</span>
+      </button>
+      <button onclick="navigateTo('utility')" id="nav-utility" class="nav-btn flex flex-col items-center justify-center text-gray-500 px-4 py-1">
+        <span class="material-symbols-outlined">store</span>
+        <span class="text-[11px] font-medium">Utility</span>
+      </button>
+    </nav>
+
+    <script>
+      function navigateTo(viewId) {
+        // Hide all structural views
+        document.querySelectorAll('.view-section').forEach(section => {
+          section.classList.remove('active');
+        });
+        
+        // Show target section view
+        const targetView = document.getElementById(`view-${viewId}`);
+        if(targetView) {
+          targetView.classList.add('active');
+        }
+
+        // Reset bottom menu button indicators
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          btn.classList.remove('text-primary', 'bg-secondary-container', 'rounded-xl', 'text-on-secondary-container');
+          btn.classList.add('text-gray-500');
+        });
+
+        // Set active state styling on the selected view block
+        const activeNavButton = document.getElementById(`nav-${viewId}`);
+        if(activeNavButton) {
+          activeNavButton.classList.remove('text-gray-500');
+          activeNavButton.classList.add('text-primary', 'bg-secondary-container', 'rounded-xl', 'text-on-secondary-container');
+        }
+        
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Live Instant Client-Side Search feature logic inside Department Tab
+      document.getElementById('dept-search').addEventListener('input', function(e) {
+        const value = e.target.value.toLowerCase();
+        const cards = document.querySelectorAll('#depts-container > div');
+        cards.forEach(card => {
+          const matchText = card.textContent.toLowerCase();
+          card.style.display = matchText.includes(value) ? 'flex' : 'none';
+        });
+      });
+
+      // Micro-Interactions on standard actions buttons
+      document.querySelectorAll("button, a").forEach((el) => {
+        el.addEventListener("mousedown", () => el.classList.add("scale-95"));
+        el.addEventListener("mouseup", () => el.classList.remove("scale-95"));
+        el.addEventListener("mouseleave", () => el.classList.remove("scale-95"));
+      });
+      
+      // Initialize view default active style indicator dashboard highlight on application launch
+      navigateTo('home');
+    </script>
+  </body>
+</html>
